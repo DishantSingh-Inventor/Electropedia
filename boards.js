@@ -95,7 +95,7 @@ const initBoardsCatalog = () => {
                </div>
                <div class="spec-item">
                  <span class="spec-label">Clock Speed</span>
-                 <span class="spec-value">${escapeHtml(clockSpeed)}</span>
+                 <span class="spec-value">${escapeHtml(clockSpeed)}</span></div>
                <div class="spec-item">
                  <span class="spec-label">SRAM / Flash</span>
                  <span class="spec-value">${escapeHtml(sram)} / ${escapeHtml(flash)}</span>
@@ -114,12 +114,12 @@ const initBoardsCatalog = () => {
                  <span class="tag">${adcChannels.split(" ")[0]} ADC</span>
                </div>
              </div>
-    
+             </div>
              <div class="card-footer">
                <a href="board-detail.html?id=${encodeURIComponent(id)}" class="btn btn-secondary">View Datasheet &rarr;</a>
                <div>
-                 <a href="pinouts.html?board=${encodeURIComponent(id)}"class="btn btn-thirdary" title="View Interactive Pinout">Pinout</a>
-                 <button class="btn btn-thirdary bookmark-btn" data-id="${escapeHtml(id)}" title="Bookmark board">
+                 <a href="pinouts.html?board=${encodeURIComponent(id)}" class="btn btn-outline" title="View Interactive Pinout">Pinout</a>
+                 <button class="btn btn-outline bookmark-btn" data-id="${escapeHtml(id)}" title="Bookmark board">
                    ${bookmarked ? "★" : "☆"}
                  </button>
                </div>
@@ -159,3 +159,4 @@ const initBoardsCatalog = () => {
 };
 
  
+

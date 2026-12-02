@@ -329,8 +329,8 @@ led.value(1)`
       }
     },
    {
-   id: "rasberry-pi-5",
-   name: "Raspberry pi 5",
+   id: "raspberry-pi-5",
+   name: "Raspberry Pi 5",
    vendor: "Raspberry Pi Foundation",
    category: "sbc",
    architecture: "ARM Cortex-A76 (ARMv8.2-A)",
@@ -372,6 +372,58 @@ led.value(1)`
         { pin: 9, name: "Ground", type: "gnd", desc: "Ground reference" },
         { pin: 10, name: "GPIO15", type: "uart", desc: "UART0 RX" },
         { pin: 11, name: "GPIO17", type: "gpio", desc: "General Purpose IO" },
-        { pin: 12, name: "GPIO18", type: "pwm", desc:}
-]
+        { pin: 12, name: "GPIO18", type: "pwm", desc: "PWM0" },
+        { pin: 13, name: "GPIO27", type: "gpio", desc: "General Purpose IO" },
+        { pin: 14, name: "Ground", type: "gnd", desc: "Ground Reference" },
+        { pin: 15, name: "GPIO22", type: "gpio", desc: "General Purpose IO" },
+        { pin: 16, name: "GPIO23", type: "gpio", desc: "General Purpose IO" },
+        { pin: 17, name: "3V3 Power", type: "power", desc: "3.3V Output" },
+        { pin: 18, name: "GPIO24", type: "gpio", desc: "General Purpose IO" },
+        { pin: 19, name: "GPIO10", type: "spi", desc: "SPI0 MOSI" },
+        { pin: 20, name: "Ground", type: "gnd", desc: "Ground Reference" },
+        { pin: 21, name: "GPIO9", type: "spi", desc: "SPI0 MISO" },
+        { pin: 22, name: "GPIO25", type: "gpio", desc: "General Purpose IO" },
+        { pin: 23, name: "GPIO11", type: "spi", desc: "SPI0 SCLK" },
+        { pin: 24, name: "GPIO8", type: "spi", desc: "SPI0 CE0" },
+        { pin: 25, name: "Ground", type: "gnd", desc: "Ground Reference" },
+        { pin: 26, name: "GPIO7", type: "spi", desc: "SPI0 CE1" },
+        { pin: 27, name: "GPIO0", type: "i2c", desc: "ID_SD (HAT EEPROM)" },
+        { pin: 28, name: "GPIO1", type: "i2c", desc: "ID_SC (HAT EEPROM)" },
+        { pin: 29, name: "GPIO5", type: "gpio", desc: "General Purpose IO" },
+        { pin: 30, name: "Ground", type: "gnd", desc: "Ground Reference" },
+        { pin: 31, name: "GPIO6", type: "gpio", desc: "General Purpose IO" },
+        { pin: 32, name: "GPIO12", type: "pwm", desc: "PWM0" },
+        { pin: 33, name: "GPIO13", type: "pwm", desc: "PWM1" },
+        { pin: 34, name: "Ground", type: "gnd", desc: "Ground Reference" },
+        { pin: 35, name: "GPIO19", type: "pwm", desc: "PWM1 / MISO" },
+        { pin: 36, name: "GPIO16", type: "gpio", desc: "General Purpose IO" },
+        { pin: 37, name: "GPIO26", type: "gpio", desc: "General Purpose IO" },
+        { pin: 38, name: "GPIO20", type: "gpio", desc: "General Purpose IO" },
+        { pin: 39, name: "Ground", type: "gnd", desc: "Ground Reference" },
+        { pin: 40, name: "GPIO21", type: "gpio", desc: "General Purpose IO" }
+      ],
+
+    codeSnippets: {
+       cpp: `#include <gpiod.h>
+#include <iostream>
+#include <unistd.h>
+
+int main() {
+    struct gpiod_chip *chip = gpiod_chip_open_by_name("gpiochip4");
+    struct gpiod_line *line = gpiod_chip_get_line(chip, 17);
+    
+    gpiod_line_request_output(line, "hardwarepedia_demo", 0);
+     for (int i = 0; i < 5; ++i) {
+         gpiod_line_set_value(line, 1);
+         sleep(1);
+         gpiod_line_set_value(line, 0);
+         sleep(1);
+      }
+      
+      gpiod_line_release(line);
+      gpiod_chip_close(chip);
+      return 0;
+}`,
+
 }
+   }

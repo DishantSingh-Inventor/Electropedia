@@ -141,7 +141,7 @@ function initCodeCopyButtons() {
       const code = pre.innerText;
       navigator.clipboard.writeText(code).then(() => {
         const originalText = btn.innerText;
-        btn.innerText = "copied!";
+        btn.innerText = "Copied!";
         showToast("Code copied to clipboard");
         setTimeout(() => {
          btn.innerText = originalText;
@@ -184,7 +184,7 @@ function toggleBookmark(id) {
    list.push(id);
    showToast("Saved to bookmarks");
  }
- localStorage.setItem("hw_bookmarks");
+ localStorage.setItem("hw_bookmarks", JSON.stringify(list));
  return list.includes(id);
 }
 
@@ -198,6 +198,6 @@ function escapeHtml(str) {
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")  
       .replace(/>/g, "&gt;") 
-      .replace(/"/g, "&qout;")
+      .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
 }
