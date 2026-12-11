@@ -254,7 +254,7 @@
 
 .pin-row:hover, .pin-row.selected {
     background-color: #334155;
-    transform: translatex(2px);
+    transform: translateX(2px);
 }
 
 .quiz-container {

@@ -430,7 +430,7 @@ int main() {
   ],
   sensors: [],
   protocols: [
-    { id: "i2c", name: "I2C (Inter-Integrated Circuit)", wires: "2 (SDA, SCL)", maxspeed: "3.4 Mbps", summary: "Synchronous multi-master, multi-slave serial bus." },
+    { id: "i2c", name: "I2C (Inter-Integrated Circuit)", wires: "2 (SDA, SCL)", maxSpeed: "3.4 Mbps", summary: "Synchronous multi-master, multi-slave serial bus." },
     { id: "spi", name: "SPI (Serial Peripheral Interface)", wires: "4 (MOSI, MISO, SCLK, CS)", maxSpeed: "50+ Mbps", summary: "Full-duplex synchronous serial bus for high-speed peripherals." },
     { id: "uart", name: "UART (Universal Asynchronous Receiver-Transmitter)", wires: "2 (TX, RX)", maxSpeed: "5 Mbps", summary: "Asynchronous point-to-point serial communication."}
   ],
