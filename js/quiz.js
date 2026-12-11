@@ -51,9 +51,6 @@ if (!isSubmitted && answeredCount === total) {
 submitBtnHtml = '<button id="quiz-submit-all-btn" class="btn btn-primary">Submit Quiz</button>';}
 
 var nextBtnHtml = "";
-if (isSubmitted && currentIndex < total - 1) {
-nextBtnHtml = '<button class="btn btn-secondary btn-sm" id="quiz-next-btn">Next &rarr;</button>';
-}
 
     if (currentIndex < total - 1) {
       nextBtnHtml = '<button class="btn btn-secondary btn-sm" id="quiz-next-btn">Next &rarr;</button>';

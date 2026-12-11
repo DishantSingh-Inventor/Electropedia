@@ -23,7 +23,7 @@
                         <li><a href="protocols.html">Protocols</a></li>
                         <li><a href="pinouts.html">Pinouts</a></li>
                         <li><a href="compare.html">Compare</a></li>
-                        <li><a href="tools.html">class="active">Tools</a></li>
+                        <li><a href="tools.html" class="active">Tools</a></li>
                         <li><a href="quiz.html">Quiz</a></li>
                     </ul>
                 </nav>
@@ -51,7 +51,7 @@
                     </p>
                 </div>
 
-                <section class="caclutor-card" id="led-calc">
+                <section class="calculator-card" id="led-calc">
                     <div class="card-header" style="margin-bottom: 1.25rem;">
                         <div>
                             <h2 class="card-title">1. LED Current-Limiting Resistor Calculator</h2>
@@ -73,10 +73,32 @@
                 </section>
             </div>
 
-            
-
-            </ul>
         </main>
+        <section id="protocols" class="container" style="margin-top: 2.5rem;">
+            <h2>Communication Protocols</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Protocol</th>
+                        <th>Wires</th>
+                        <th>Max Speed</th>
+                        <th>Summary</th>
+                    </tr>
+                </thead>
+                <tbody id="protocols-compare-table-body"></tbody>
+            </table>
+            <div id="protocols-container"></div>
+        </section>
+
+        <section id="quiz" class="container" style="margin-top: 2.5rem; margin-bottom: 3rem;">
+            <h2>Hardware Knowledge Quiz</h2>
+            <div id="quiz-app"></div>
+        </section>
+
+        <script src="js/data.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/protocols.js"></script>
+        <script src="js/quiz.js"></script>
     </body>
 </html>
 

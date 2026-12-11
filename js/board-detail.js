@@ -10,7 +10,7 @@ const initBoardDetailPage = () => {
     HARDWARE_DATA.boards[0];
     if (!board) return;
 
-    document.title ='${board.name} Datasheet & Specifications - Hardwarepedia';
+    document.title =`${board.name} Datasheet & Specifications - Hardwarepedia`;
 
     const pageTitle = document.querySelector("#detail-board-name");
     const pageVendor = document.querySelector("#detail-board-vendor");
@@ -18,17 +18,17 @@ const initBoardDetailPage = () => {
     const pageSummary = document.querySelector("#detail-board-summary");
     const bookmarkBtn = document.querySelector("#detail-bookmark-btn");
     const compareLink = document.querySelector("#detail-compare-btn");
-    const pinoutLink = document.querySelector("#detail-printout-btn");
+    const pinoutLink = document.querySelector("#detail-pintout-btn");
 
     if (pageTitle) pageTitle.textContent = board.name;
     if (pageVendor) pageVendor.textContent = board.vendor;
     if (pageCategory) {
         pageCategory.textContent = board.category.toUpperCase();
-        pageCategory.className = 'badge ${board.category === "sbc" ? "badge-purple" : "badge-blue"}';
+        pageCategory.className = `badge ${board.category === "sbc" ? "badge-purple" : "badge-blue"}`;
     }
     if (pageSummary) pageSummary.textContent = board.summary;
-    if (compareLink) compareLink.href = 'compare.html?b1=${encodeURIComponent(board.id)}';
-    if (pinoutLink) pinoutLink.href = 'pinouts.html?board=${encodeURIComponent(board.id)}';
+    if (compareLink) compareLink.href = `compare.html?b1=${encodeURIComponent(board.id)}`;
+    if (pinoutLink) pinoutLink.href = `pinouts.html?board=${encodeURIComponent(board.id)}`;
 
     const updateBookmarkBtn = () => {
         if (!bookmarkBtn) return;
@@ -53,12 +53,12 @@ const initBoardDetailPage = () => {
 };
 
 const renderSpecsTable = ({ architecture, cores, clockSpeed, flash, sram, psram, operatingVoltage, inputVoltage, activeCurrent, sleepCurrent, wifi, bluetooth }) => {
-    const container = document.querySelector("specs-table-body");
+    const container = document.querySelector("#specs-table-body");
     if (!container) return;
 
     const specs = [
         { label: "Processor Architecture", value: architecture },
-        { label: "CPU Cores", value: '${cores} Core(s)' },
+        { label: "CPU Cores", value: `${cores} Core(s)` },
         { label: "Clock Frequency", value: clockSpeed },
         { label: "Flash Memory", value: flash },
         { label: "SRAM Memory", value: sram },

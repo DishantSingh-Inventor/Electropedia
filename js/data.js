@@ -436,5 +436,6 @@ int main() {
   ],
   quizQuestions: [
     { id: "q1", question: "Which I2C line carries the clock signal?", options: ["SDA", "SCL", "MOSI", "TX"], correct: 1, explanation: "SCL is Serial Clock; SDA is Serial Data." },
-    
+    { id: "q2", question: "What is the standard logic voltage of an ESP32-WROOM-32?", options: ["1.8v", "3.3V", "5V", "12V"], correct: 1, explanation: "ESP32 GPIOs operate at 3.3V and are not 5V tolerant."}
   ]
+};

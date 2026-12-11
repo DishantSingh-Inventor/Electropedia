@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 function initProtocolsPage() {
-    var container = document.getElementByTd("protocols-container");
+    var container = document.getElementById("protocols-container");
     var compareTableBody = document.getElementById("protocols-compare-table-body");
 
     if (compareTableBody) {
@@ -32,6 +32,11 @@ function renderProtocolComparisonMatrix(tbody) {
         var p = list[i];
         var shortName = p.name.split(" ")[0];
         rows += '<tr>' +
-          '<td style="font-weight: 600; font-f'
+          '<td style="font-weight: 600;">' + escapeHtml(shortName) + '</td>' +
+          '<td>' + escapeHtml(p.wires) + '</td>' +   
+          '<td>' + escapeHtml(p.maxSpeed) + '</td>' +    
+          '<td>' + escapeHtml(p.summary) + '</td>' +
+          '</tr>';
     }
+    tbody.innerHTML = rows;
 }
